@@ -1,0 +1,997 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA — Dental Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#F3F6F8;
+  --dark:#263D50;
+  --blue:#B7C9D8;
+  --light:#E3EBF1;
+  --muted:#8293A0;
+  --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--dark);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.container{width:90%;max-width:1450px;margin:auto}
+
+/* HEADER */
+
+header{
+  position:absolute;
+  top:0;left:0;width:100%;
+  z-index:20;
+  color:white;
+}
+
+nav{
+  height:100px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff35;
+}
+
+.logo{
+  font-size:29px;
+  font-weight:800;
+  letter-spacing:-2px;
+}
+.logo span{color:var(--blue)}
+
+.nav-links{display:flex;gap:38px;font-size:13px}
+.nav-links a{opacity:.8;transition:.5s}
+.nav-links a:hover{opacity:1;color:var(--blue)}
+
+.nav-right{display:flex;align-items:center;gap:25px}
+.phone{font-size:13px}
+
+.header-btn{
+  border:1px solid #ffffff80;
+  padding:13px 22px;
+  border-radius:40px;
+  font-size:12px;
+  transition:.6s;
+}
+.header-btn:hover{background:white;color:var(--dark)}
+
+.menu{
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:27px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  min-height:850px;
+  background:var(--dark);
+  color:white;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;
+  right:0;top:0;
+  width:58%;height:100%;
+}
+
+.hero-bg:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,var(--dark) 0%,transparent 55%,#172b3b40 100%);
+}
+
+.hero-bg img{opacity:.72}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:90%;
+  max-width:1450px;
+  margin:auto;
+  padding-top:100px;
+}
+
+.hero-label{
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--blue);
+}
+
+.hero h1{
+  font-size:clamp(65px,9vw,135px);
+  line-height:.98;
+  letter-spacing:-.085em;
+  font-weight:500;
+  margin:35px 0;
+  max-width:900px;
+}
+
+.hero h1 em{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  color:var(--blue);
+}
+
+.hero-bottom{
+  display:flex;
+  align-items:center;
+  gap:50px;
+  margin-top:60px;
+}
+
+.main-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:35px;
+  padding:20px 27px;
+  background:var(--blue);
+  color:var(--dark);
+  border-radius:3px;
+  font-size:13px;
+  font-weight:700;
+  transition:background .7s,transform .7s;
+}
+
+.main-btn:hover{
+  background:white;
+  transform:translateY(-5px);
+}
+
+.hero-description{
+  max-width:260px;
+  color:#c0ccd5;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.hero-index{
+  position:absolute;
+  right:5%;
+  bottom:50px;
+  z-index:3;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#ffffffa0;
+}
+
+/* MARQUEE */
+
+.marquee {
+  overflow: hidden;
+  background: var(--blue);
+  padding: 23px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 6s linear infinite !important;
+  will-change: transform;
+}
+
+.marquee-track span {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  padding-right: 45px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* INTRO */
+
+.intro{padding:150px 0}
+
+.intro-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:start;
+  gap:40px;
+}
+
+.label{
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.intro h2{
+  font-size:clamp(45px,7vw,95px);
+  line-height:1.05;
+  letter-spacing:-.07em;
+  font-weight:500;
+  max-width:850px;
+  margin-top:35px;
+}
+
+.intro h2 em{
+  font-family:'Playfair Display',serif;
+  color:#7892a7;
+  font-weight:500;
+}
+
+.intro-side{
+  max-width:230px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  margin-top:70px;
+}
+
+/* SERVICES */
+
+.services{
+  padding:110px 0;
+  background:#e8eef2;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:65px;
+}
+
+.section-heading h2{
+  font-size:clamp(45px,6vw,78px);
+  font-weight:500;
+  letter-spacing:-.07em;
+  margin-top:25px;
+}
+
+.section-heading p{
+  max-width:250px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.service-list{border-top:1px solid #263d5030}
+
+.service{
+  display:grid;
+  grid-template-columns:70px 1fr 1fr 60px;
+  align-items:center;
+  gap:25px;
+  padding:35px 10px;
+  border-bottom:1px solid #263d5030;
+  transition:padding .7s,background .7s;
+}
+
+.service:hover{
+  padding-left:25px;
+  padding-right:25px;
+  background:#ffffff75;
+}
+
+.service-number{font-size:12px;color:var(--muted)}
+.service h3{
+  font-size:clamp(24px,3vw,39px);
+  font-weight:500;
+  letter-spacing:-2px;
+}
+
+.service p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  max-width:300px;
+}
+
+.service-arrow{
+  width:45px;height:45px;
+  border:1px solid #263d5040;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  transition:.7s;
+}
+
+.service:hover .service-arrow{
+  background:var(--dark);
+  color:white;
+  transform:rotate(45deg);
+}
+
+/* ABOUT */
+
+.about{
+  background:var(--dark);
+  color:white;
+  padding:130px 0;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+  align-items:center;
+}
+
+.about-photo{
+  height:650px;
+  position:relative;
+}
+
+.about-photo img{object-position:center}
+
+.about-photo:after{
+  content:"FORMA / 2026";
+  position:absolute;
+  bottom:25px;
+  left:25px;
+  color:white;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.about-content h2{
+  font-size:clamp(48px,6vw,82px);
+  line-height:1.05;
+  font-weight:500;
+  letter-spacing:-.07em;
+  margin:35px 0;
+}
+
+.about-content h2 em{
+  font-family:'Playfair Display',serif;
+  color:var(--blue);
+  font-weight:500;
+}
+
+.about-content>p{
+  color:#b6c4ce;
+  font-size:14px;
+  line-height:2;
+  max-width:430px;
+}
+
+.about-stats{
+  display:flex;
+  gap:55px;
+  margin-top:65px;
+  padding-top:30px;
+  border-top:1px solid #ffffff30;
+}
+
+.stat strong{
+  display:block;
+  font-size:40px;
+  font-weight:500;
+  letter-spacing:-2px;
+}
+
+.stat span{
+  display:block;
+  color:#aab9c5;
+  font-size:11px;
+  margin-top:8px;
+}
+
+/* TEAM */
+
+.team{padding:140px 0}
+
+.team-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:60px;
+}
+
+.team-heading h2{
+  font-size:clamp(48px,6vw,80px);
+  font-weight:500;
+  letter-spacing:-.07em;
+  margin-top:25px;
+}
+
+.team-heading p{
+  max-width:250px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.doctor-image{
+  height:460px;
+  overflow:hidden;
+  background:var(--light);
+}
+
+.doctor-image img{
+  transition:transform 1.5s cubic-bezier(.2,.7,.2,1);
+}
+
+.doctor:hover img{transform:scale(1.05)}
+
+.doctor-info{
+  display:flex;
+  justify-content:space-between;
+  padding:23px 0;
+  border-bottom:1px solid #263d5020;
+}
+
+.doctor-info h3{
+  font-size:17px;
+  font-weight:600;
+}
+
+.doctor-info p{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.doctor-number{font-size:12px;color:var(--muted)}
+
+/* QUOTE */
+
+.quote{
+  padding:130px 0;
+  text-align:center;
+  background:var(--blue);
+}
+
+.quote-label{
+  font-size:11px;
+  letter-spacing:4px;
+}
+
+.quote h2{
+  max-width:1050px;
+  margin:45px auto;
+  font-size:clamp(38px,6vw,75px);
+  line-height:1.15;
+  letter-spacing:-.06em;
+  font-weight:500;
+}
+
+.quote h2 em{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+
+.quote-author{
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+/* CONTACT */
+
+.contact{
+  padding:140px 0;
+  background:var(--bg);
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+}
+
+.contact h2{
+  font-size:clamp(65px,9vw,120px);
+  line-height:.95;
+  letter-spacing:-.09em;
+  font-weight:500;
+  margin-top:30px;
+}
+
+.contact h2 em{
+  font-family:'Playfair Display',serif;
+  color:#829caf;
+  font-weight:500;
+}
+
+.contact-description{
+  max-width:320px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  margin-top:35px;
+}
+
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:35px;
+  padding-top:30px;
+}
+
+.contact-form input{
+  width:100%;
+  border:0;
+  border-bottom:1px solid #263d5040;
+  background:transparent;
+  padding:18px 0;
+  font-size:15px;
+  outline:none;
+  color:var(--dark);
+  transition:border-color .6s;
+}
+
+.contact-form input:focus{border-color:var(--dark)}
+.contact-form input::placeholder{color:#8c9ba5}
+
+.contact-form button{
+  background:var(--dark);
+  color:white;
+  border:0;
+  padding:22px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:background .7s;
+}
+
+.contact-form button:hover{background:#526e83}
+
+.contact-form small{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+  background:var(--dark);
+  color:white;
+  padding:45px 0;
+}
+
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:40px;
+  border-bottom:1px solid #ffffff30;
+}
+
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding-top:25px;
+  color:#aab9c5;
+  font-size:11px;
+}
+
+.footer-links{display:flex;gap:25px}
+
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+  nav{height:80px}
+  .nav-links{display:none}
+  .menu{display:block}
+  .phone{display:none}
+
+  .nav-links.opened{
+    display:flex;
+    position:absolute;
+    top:80px;
+    left:0;
+    width:100%;
+    padding:30px 5%;
+    flex-direction:column;
+    background:var(--dark);
+    gap:25px;
+  }
+
+  .hero{min-height:760px}
+  .hero-bg{width:100%;opacity:.65}
+  .hero-bg:after{
+    background:linear-gradient(90deg,#263d50dd,#263d5055);
+  }
+
+  .intro-top{flex-direction:column}
+  .intro-side{margin-top:0}
+
+  .about-grid{grid-template-columns:1fr;gap:55px}
+  .about-photo{height:500px}
+
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+}
+
+@media(max-width:600px){
+  .container{width:89%}
+  nav{height:75px}
+  .logo{font-size:25px}
+
+  .hero{min-height:720px}
+  .hero-content{padding-top:90px}
+  .hero h1{font-size:67px}
+  .hero-bottom{align-items:flex-start;flex-direction:column;gap:25px}
+  .hero-index{bottom:25px}
+
+  .intro,.team,.contact{padding:85px 0}
+  .intro h2{font-size:49px}
+  .intro-side{max-width:300px}
+
+  .services{padding:85px 0}
+  .section-heading,.team-heading{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:25px;
+  }
+
+  .service{
+    grid-template-columns:35px 1fr 35px;
+    gap:12px;
+    padding:25px 0;
+  }
+
+  .service h3{font-size:24px}
+  .service p{display:none}
+  .service-arrow{width:35px;height:35px}
+
+  .about{padding:85px 0}
+  .about-photo{height:400px}
+  .about-stats{gap:25px;flex-wrap:wrap}
+  .stat strong{font-size:32px}
+
+  .team-grid{grid-template-columns:1fr;gap:35px}
+  .doctor-image{height:440px}
+
+  .quote{padding:90px 0}
+  .quote h2{font-size:39px}
+
+  .contact h2{font-size:75px}
+  .contact-form{gap:25px}
+
+  .footer-top,.footer-bottom{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .footer-links{flex-wrap:wrap}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#" class="logo">FORMA<span>.</span></a>
+
+    <div class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#about">Философия</a>
+      <a href="#team">Команда</a>
+      <a href="#contact">Контакты</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="tel:+78005553535" class="phone">8 800 555 35 35</a>
+      <a href="#contact" class="header-btn">Записаться ↗</a>
+      <button class="menu" aria-label="Открыть меню">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1800&q=90" alt="Современная стоматология">
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-label">Dental atelier · Moscow</div>
+    <h1>Искусство<br>красивой <em>улыбки.</em></h1>
+
+    <div class="hero-bottom">
+      <a href="#contact" class="main-btn">Записаться на приём <span>↗</span></a>
+      <p class="hero-description">
+        Стоматология нового уровня.
+        Эстетика, точность и забота
+        в каждой детали.
+      </p>
+    </div>
+  </div>
+
+  <div class="hero-index">01 — 06 / FORMA DENTAL ATELIER</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>PRECISION ✳ CARE ✳ AESTHETICS ✳ CONFIDENCE ✳ PRECISION ✳ CARE ✳ AESTHETICS ✳ CONFIDENCE ✳</span>
+    <span>PRECISION ✳ CARE ✳ AESTHETICS ✳ CONFIDENCE ✳ PRECISION ✳ CARE ✳ AESTHETICS ✳ CONFIDENCE ✳</span>
+    <span>PRECISION ✳ CARE ✳ AESTHETICS ✳ CONFIDENCE ✳ PRECISION ✳ CARE ✳ AESTHETICS ✳ CONFIDENCE ✳</span>
+    <span>PRECISION ✳ CARE ✳ AESTHETICS ✳ CONFIDENCE ✳ PRECISION ✳ CARE ✳ AESTHETICS ✳ CONFIDENCE ✳</span>
+  </div>
+</div>
+
+<section class="intro container">
+  <div class="intro-top reveal">
+    <div>
+      <div class="label">01 / О клинике</div>
+      <h2>Улыбка — это не просто эстетика. Это <em>состояние.</em></h2>
+    </div>
+    <p class="intro-side">
+      Мы создали пространство, в котором медицина встречается с эстетикой, а забота становится стандартом.
+    </p>
+  </div>
+</section>
+
+<section class="services" id="services">
+<div class="container">
+  <div class="section-heading reveal">
+    <div>
+      <div class="label">02 / Направления</div>
+      <h2>Наши услуги</h2>
+    </div>
+    <p>Комплексный подход к здоровью и красоте вашей улыбки.</p>
+  </div>
+
+  <div class="service-list">
+    <a href="#contact" class="service reveal">
+      <span class="service-number">01</span>
+      <h3>Терапия</h3>
+      <p>Современное лечение с максимальным комфортом.</p>
+      <span class="service-arrow">↗</span>
+    </a>
+
+    <a href="#contact" class="service reveal">
+      <span class="service-number">02</span>
+      <h3>Эстетика</h3>
+      <p>Естественная красота и гармония улыбки.</p>
+      <span class="service-arrow">↗</span>
+    </a>
+
+    <a href="#contact" class="service reveal">
+      <span class="service-number">03</span>
+      <h3>Ортодонтия</h3>
+      <p>Правильный прикус и уверенность в себе.</p>
+      <span class="service-arrow">↗</span>
+    </a>
+
+    <a href="#contact" class="service reveal">
+      <span class="service-number">04</span>
+      <h3>Имплантация</h3>
+      <p>Восстановление функции и эстетики зубов.</p>
+      <span class="service-arrow">↗</span>
+    </a>
+
+    <a href="#contact" class="service reveal">
+      <span class="service-number">05</span>
+      <h3>Профилактика</h3>
+      <p>Профессиональная гигиена и бережный уход.</p>
+      <span class="service-arrow">↗</span>
+    </a>
+  </div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-grid">
+  <div class="about-photo reveal">
+    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=90" alt="Интерьер стоматологической клиники">
+  </div>
+
+  <div class="about-content reveal">
+    <div class="label" style="color:#b7c9d8">03 / Философия FORMA</div>
+    <h2>Больше,<br>чем просто<br><em>стоматология.</em></h2>
+    <p>
+      Мы убеждены, что визит к стоматологу может быть совершенно другим.
+      Спокойная атмосфера, внимательные врачи, точная диагностика
+      и решения, созданные именно для вас.
+    </p>
+
+    <div class="about-stats">
+      <div class="stat">
+        <strong>10+</strong>
+        <span>лет практики</span>
+      </div>
+      <div class="stat">
+        <strong>5K</strong>
+        <span>пациентов</span>
+      </div>
+      <div class="stat">
+        <strong>100%</strong>
+        <span>внимания</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="team container" id="team">
+  <div class="team-heading reveal">
+    <div>
+      <div class="label">04 / Специалисты</div>
+      <h2>Люди FORMA</h2>
+    </div>
+    <p>За каждой красивой улыбкой стоит профессионал, который любит своё дело.</p>
+  </div>
+
+  <div class="team-grid">
+    <article class="doctor reveal">
+      <div class="doctor-image">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=90" alt="Александр Миронов">
+      </div>
+      <div class="doctor-info">
+        <div>
+          <h3>Александр Миронов</h3>
+          <p>Главный врач · Терапевт</p>
+        </div>
+        <span class="doctor-number">01</span>
+      </div>
+    </article>
+
+    <article class="doctor reveal">
+      <div class="doctor-image">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=90" alt="Екатерина Волкова">
+      </div>
+      <div class="doctor-info">
+        <div>
+          <h3>Екатерина Волкова</h3>
+          <p>Стоматолог-ортодонт</p>
+        </div>
+        <span class="doctor-number">02</span>
+      </div>
+    </article>
+
+    <article class="doctor reveal">
+      <div class="doctor-image">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=90" alt="Дмитрий Орлов">
+      </div>
+      <div class="doctor-info">
+        <div>
+          <h3>Дмитрий Орлов</h3>
+          <p>Хирург · Имплантолог</p>
+        </div>
+        <span class="doctor-number">03</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="container reveal">
+    <div class="quote-label">05 / Наш подход</div>
+    <h2>«Настоящая красота начинается с заботы о себе. <em>И мы знаем, с чего начать.</em>»</h2>
+    <div class="quote-author">FORMA DENTAL ATELIER</div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container contact-grid">
+  <div class="reveal">
+    <div class="label">06 / Контакты</div>
+    <h2>Время<br>для <em>себя.</em></h2>
+    <p class="contact-description">
+      Оставьте заявку. Наш администратор свяжется с вами и поможет подобрать удобное время для визита.
+    </p>
+  </div>
+
+  <form class="contact-form reveal" id="booking">
+    <input type="text" placeholder="Ваше имя" required>
+    <input type="tel" placeholder="Номер телефона" required>
+    <input type="text" placeholder="Какая услуга вас интересует?">
+    <button type="submit">
+      <span>Записаться на консультацию</span>
+      <span>↗</span>
+    </button>
+    <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+  </form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+  <div class="footer-top">
+    <a href="#" class="logo">FORMA<span>.</span></a>
+    <a href="tel:+78005553535">8 800 555 35 35 ↗</a>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 FORMA Dental Atelier</span>
+    <div class="footer-links">
+      <a href="#services">Услуги</a>
+      <a href="#about">О клинике</a>
+      <a href="#contact">Контакты</a>
+    </div>
+  </div>
+</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const menu=document.querySelector('.menu');
+const links=document.querySelector('.nav-links');
+
+menu.addEventListener('click',()=>{
+  links.classList.toggle('opened');
+  menu.textContent=links.classList.contains('opened')?'✕':'☰';
+});
+
+links.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    links.classList.remove('opened');
+    menu.textContent='☰';
+  });
+});
+
+document.getElementById('booking').addEventListener('submit',e=>{
+  e.preventDefault();
+  alert('Спасибо за заявку! Для реальной отправки подключите обработчик формы.');
+});
+</script>
+
+</body>
+</html>
